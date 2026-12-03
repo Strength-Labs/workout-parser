@@ -240,7 +240,11 @@ def format_workouts_to_markup(workouts, coach_user_id, metrics=None):
                         # Output actual performance data in parentheses
                         if 'actual_sets' in assigned_set and assigned_set['actual_sets']:
                             for actual_set in assigned_set['actual_sets']:
-                                reps, weight, sets = (actual_set.get('reps') or ''), (actual_set.get('weight') or ''), (actual_set.get('sets') or '')
+                                reps, weight, sets = (
+                                    actual_set.get('reps') if actual_set.get('reps') is not None else '',
+                                    actual_set.get('weight') if actual_set.get('weight') is not None else '',
+                                    actual_set.get('sets') if actual_set.get('sets') is not None else '',
+                                )
                                 output_lines.append(f"({sets}x{reps} @ {weight})")
 
             # Priority 3: Workout not completed and no actual_sets = skipped (only for past workouts)
